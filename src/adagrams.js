@@ -58,7 +58,35 @@ export const drawLetters = () => {
 };
 
 export const usesAvailableLetters = (input, lettersInHand) => {
-  // Implement this method for wave 2
+
+  const checkLetter = {};
+
+  for (const letter of input.toUpperCase()) {
+    if (letter in checkLetter) {
+      checkLetter[letter] += 1;
+    } else {
+      checkLetter[letter] = 1;
+    }
+  }
+
+  const letterCount = {};
+
+  for (const letter of lettersInHand){
+    if (letter in letterCount) {
+      letterCount[letter] += 1;
+    } else {
+      letterCount[letter] = 1;
+    }
+  }
+
+  for (const letter in checkLetter) {
+    if (!(letter in letterCount) || checkLetter[letter] > letterCount[letter]) {
+      return false;
+    }
+  }
+
+  return true;
+
 };
 
 export const scoreWord = (word) => {
