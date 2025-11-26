@@ -74,7 +74,26 @@ export const scoreWord = (word) => {
 };
 
 export const highestScoreFrom = (words) => {
-  // Implement this method for wave 4
+  let highestScore = 0;
+  let bestWord = '';
+
+  for (const word of words) {
+    const currentScore = scoreWord(word);
+
+    if (currentScore > highestScore) {
+      highestScore = currentScore;
+      bestWord = word;
+    } else if (currentScore === highestScore) {
+      if (word.length < 10 && bestWord.length < 10 && word.length < bestWord.length) {
+        bestWord = word;
+      } else if (word.length >= 10 && bestWord.length <10 ) {
+        bestWord = word;
+      } else if (word.length >= 10 && bestWord.length >= 10 && word.length < bestWord.length) {
+        bestWord = word;
+      }
+    }
+  }
+  return { word: bestWord, score: highestScore };
 };
 
 
