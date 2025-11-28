@@ -60,6 +60,9 @@ export const scoreWord = (word) => {
     'D': 2, 'G': 2, 'B': 3, 'C': 3, 'M': 3, 'P': 3, 'F': 4, 'H': 4, 'V': 4, 'W': 4, 'Y': 4,
     'K': 5, 'J': 8, 'X': 8, 'Q': 10, 'Z': 10
   };
+
+  if (!word) return 0;
+
   let totalScore = 0;
   const wordLength = word.length;
 
@@ -75,30 +78,35 @@ export const scoreWord = (word) => {
 
 export const highestScoreFrom = (words) => {
   // Implement this method for wave 4
-  let maxScore = -1;
+  let bestScore = -1;
   let bestWord = '';
-
 
   for (const word of words) {
     const score = scoreWord(word);
-    if (score > maxScore) {
-      maxScore = score;
+    if (score > bestScore) {
+      bestScore = score;
       bestWord = word;
       continue;
     }
-    if (score === maxScore) {
-      const currenLen = bestWord.length;
+    if (score === bestScore) {
+      const bestLen = bestWord.length;
       const newLen = word.length;
-      if (currenLen === 10 && newLen === 10) {
-        bestWord = word;
+      if (bestLen === 10 && newLen !== 10) {
+        continue;
       }
-      else if (currenLen !== 10 && newLen !== 10 && newLen < currenLen) {
+      if (bestLen !== 10 && newLen === 10) {
         bestWord = word;
+        continue;
+      }
+      if (bestLen !== 10 && newLen !== 10) {
+        if (newLen < bestLen) {
+          bestWord = word;
+        }
       }
     }
   }
   return {
     word: bestWord,
-    score: maxScore,
+    score: bestScore,
   };
 };
