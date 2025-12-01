@@ -35,6 +35,14 @@ export const drawLetters = () => {
       allLetterOccurrences.push(letter);
     }
   }
+  // let allLetterOccurrences2 = [];
+  // const letterArray = Object.keys(LETTER_POOL);
+  // for (let i = 0; i < letterArray.length; i++ ) {
+  //   for (let j = 0; j < LETTER_POOL[letterArray[i]]; j++){
+  //     allLetterOccurrences2.push(letterArray[i]);
+  //   }
+
+  // }
 
   while (handOfLetters.length < HAND_SIZE) {
     const index = Math.floor(Math.random() * allLetterOccurrences.length);
