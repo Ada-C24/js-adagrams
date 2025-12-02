@@ -1,33 +1,3 @@
-// const LETTER_POOL = {
-//   'A': 9,
-//   'B': 2,
-//   'C': 2,
-//   'D': 4,
-//   'E': 12,
-//   'F': 2,
-//   'G': 3,
-//   'H': 2,
-//   'I': 9,
-//   'J': 1,
-//   'K': 1,
-//   'L': 4,
-//   'M': 2,
-//   'N': 6,
-//   'O': 8,
-//   'P': 2,
-//   'Q': 1,
-//   'R': 6,
-//   'S': 4,
-//   'T': 6,
-//   'U': 4,
-//   'V': 2,
-//   'W': 2,
-//   'X': 1,
-//   'Y': 2,
-//   'Z': 1
-// };
-
-
 const LETTER_POOL = {
   A: 9,
   B: 2,
@@ -58,15 +28,6 @@ const LETTER_POOL = {
 };
 const NUM_TILES_ALLOWED_IN_HAND = 10;
 
-// SCORE_CHART = {
-// 1 : ['A', 'E', 'I', 'O', 'U', 'L', 'N', 'R', 'S', 'T' ],
-// 2 : ['D', 'G'],
-// 3 : ['B', 'C', 'M', 'P'],
-// 4 : ['F', 'H', 'V', 'W', 'Y'],
-// 5 : ['K'],
-// 8 : ['J', 'X'],
-// 10 : ['Q', 'Z']
-// }
 const SCORE_CHART = {
   A: 1,
   B: 3,
@@ -94,43 +55,32 @@ const SCORE_CHART = {
   X: 8,
   Y: 4,
   Z: 10
-}
+};
 
 export const drawLetters = () => {
   // Implement this method for wave 1
-  // let letterPoolCopy = Object.assign({}, LETTER_POOL);
-  // let alphabetCount = Object.keys().length;
-  // let lettersInHand = [];
-
-  // for (let i=0; i<alphabetCount ;i++) {
-
-  // }
-  let letterList = Object.keys(LETTER_POOL);
-  let freqList = Object.values(LETTER_POOL);
-  //let alphabetCount = letterList.length;
+  let drawPool = getDrawPool();
   let playerHand = [];
-
   for(let i=0; i < NUM_TILES_ALLOWED_IN_HAND; i++) {
-    let randomNumber = Math.floor(Math.random()* (letterList.length));
-    const letterPicked = letterList[randomNumber];
+    let randomNumber = Math.floor(Math.random()* (drawPool.length));
+    const letterPicked = drawPool[randomNumber];
     playerHand.push(letterPicked);
-    freqList[randomNumber] -= 1;
-    if (freqList[randomNumber] === 0) {
-      letterList.splice(randomNumber,1);
-      freqList.splice(randomNumber,1);
-    }
-
+    drawPool.splice(randomNumber,1);
   }
   return playerHand;
-
 };
 
-const getRandomNumber = (number) => {
-  return Math.floor(Math.random() * number);
+const getDrawPool = () =>{
+  let drawPool = [];
+  for (const letter in LETTER_POOL){
+    for (let i=0; i<LETTER_POOL[letter]; i++) {
+      drawPool.push(letter);
+    }
+  }
+  return drawPool;
 };
 
 export const usesAvailableLetters = (input, lettersInHand) => {
-  // Implement this method for wave 2
   input = input.toUpperCase();
   for (let i=0; i<input.length; i++){
     if (lettersInHand.includes(input[i])) {
@@ -142,11 +92,9 @@ export const usesAvailableLetters = (input, lettersInHand) => {
     }
   }
   return true;
-
 };
 
 export const scoreWord = (word) => {
-  // Implement this method for wave 3
   word = word.toUpperCase();
   let sumOfPoints = 0;
   for (const letter of word) {
@@ -160,10 +108,9 @@ export const scoreWord = (word) => {
 };
 
 export const highestScoreFrom = (words) => {
-  // Implement this method for wave 4
   let totalScoreChart = {};
   let scoreOfEachWord = 0;
-  // let maximumScore = {};
+  let maximumScore = {};
   for (const word of words) {
     scoreOfEachWord = scoreWord(word);
     totalScoreChart[word] = scoreOfEachWord;
@@ -174,7 +121,6 @@ export const highestScoreFrom = (words) => {
     if (totalScoreChart[word] > maxScore){
       maxScore = totalScoreChart[word];
       maxWord = word;
-
     } else if (totalScoreChart[word] === maxScore) {
       if (word.length === 10 && maxWord.length != 10) {
         maxScore = totalScoreChart[word];
@@ -186,11 +132,7 @@ export const highestScoreFrom = (words) => {
       }
     }
   }
-  // maximumScore['word'] = maxWord;
-  // maximumScore['score']= maxScore;
-  return {'word' : maxWord,'score': maxScore};
-
-
-
-
+  maximumScore.word = maxWord;
+  maximumScore.score= maxScore;
+  return maximumScore;
 };
