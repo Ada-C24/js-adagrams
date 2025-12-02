@@ -38,13 +38,11 @@ describe('Adagrams', () => {
   describe('drawLetters', () => {
     it('draws ten letters from the letter pool', () => {
       const drawn = drawLetters();
-
       expect(drawn).toHaveLength(10);
     });
 
     it('returns an array, and each item is a single-letter string', () => {
       const drawn = drawLetters();
-
       expect(Array.isArray(drawn)).toBe(true);
       drawn.forEach((l) => {
         expect(l).toMatch(/^[A-Z]$/);
@@ -62,7 +60,6 @@ describe('Adagrams', () => {
             letterFreq[letter] = 1;
           }
         }
-
         for (let letter of drawn) {
           expect(letterFreq[letter]).toBeLessThanOrEqual(LETTER_POOL[letter]);
         }
@@ -74,7 +71,6 @@ describe('Adagrams', () => {
     it('returns true if the submitted letters are valid against the drawn letters', () => {
       const drawn = ['D', 'O', 'G', 'X', 'X', 'X', 'X', 'X', 'X', 'X'];
       const word = 'DOG';
-
       const isValid = usesAvailableLetters(word, drawn);
       expect(isValid).toBe(true);
     });
@@ -82,7 +78,6 @@ describe('Adagrams', () => {
     it('returns false when word contains letters not in the drawn letters', () => {
       const drawn = ['D', 'O', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X'];
       const word = 'DOG';
-
       const isValid = usesAvailableLetters(word, drawn);
       expect(isValid).toBe(false);
     });
@@ -90,7 +85,6 @@ describe('Adagrams', () => {
     it('returns false when word contains repeated letters more than in the drawn letters', () => {
       const drawn = ['D', 'O', 'G', 'X', 'X', 'X', 'X', 'X', 'X', 'X'];
       const word = 'GOOD';
-
       const isValid = usesAvailableLetters(word, drawn);
       expect(isValid).toBe(false);
     });
@@ -140,14 +134,12 @@ describe('Adagrams', () => {
     it('returns a hash that contains the word and score of best word in an array', () => {
       const words = ['X', 'XX', 'XXX', 'XXXX'];
       const correct = { word: 'XXXX', score: scoreWord('XXXX') };
-
       expect(highestScoreFrom(words)).toEqual(correct);
     });
 
     it('accurately finds best scoring word even if not sorted', () => {
       const words = ['XXX', 'XXXX', 'X', 'XX'];
       const correct = { word: 'XXXX', score: scoreWord('XXXX') };
-
       //throw 'Complete test by adding an assertion';
       expect(highestScoreFrom(words)).toEqual(correct);
     });
@@ -157,7 +149,6 @@ describe('Adagrams', () => {
         const scores = words.map((word) => scoreWord(word));
         const highScore = scores.reduce((h, s) => (h < s ? s : h), 0);
         const tiedWords = scores.filter((s) => s == highScore);
-
         // Expect at least two tied words
         expect(tiedWords.length).toBeGreaterThan(1);
       };
@@ -178,7 +169,6 @@ describe('Adagrams', () => {
         const words = ['MMMM', 'WWW'];
         const correct = { word: 'WWW', score: scoreWord('WWW') };
         expectTie(words);
-
         expect(highestScoreFrom(words)).toEqual(correct);
         expect(highestScoreFrom(words.reverse())).toEqual(correct);
       });
@@ -194,7 +184,6 @@ describe('Adagrams', () => {
           score: scoreWord('EEEEEEEEEE'),
         };
         expectTie(words);
-
         expect(highestScoreFrom(words)).toEqual(first);
         expect(highestScoreFrom(words.reverse())).toEqual(second);
       });
