@@ -37,20 +37,26 @@ const SCORE_CHART = {
     10: ["Q", "Z"],
   };
 
+const LETTER_SCORE = {};
+for (const score in SCORE_CHART) {
+  for (const letter of SCORE_CHART[score]) {
+    LETTER_SCORE[letter] = Number(score);
+  }
+}
+
 
 export const drawLetters = () => {
   const cardPool = []
-  for (const letter in LETTER_POOL){
-    const qty = LETTER_POOL[letter];
-      cardPool.push(...Array(qty).fill(letter))
+  for (const [letter, count] of Object.entries(LETTER_POOL)) {
+    cardPool.push(...Array(count).fill(letter));
   }
 
   const hand = [];
-  
-  for (let i = 0; i < 10; i++){
-    const ind = Math.floor(Math.random() * cardPool.length);
-    hand.push(cardPool[ind]);
-    cardPool.splice(ind,1);
+
+  while (hand.length < 10){
+    const random_index = Math.floor(Math.random() * cardPool.length);
+    hand.push(cardPool[random_index]);
+    cardPool.splice(random_index, 1);
   }  
   return hand;
 };
@@ -62,11 +68,11 @@ export const usesAvailableLetters = (input, lettersInHand) => {
     freq[char] = (freq[char] || 0) + 1;
   }
 
-  for (const singleChar of input){
-    if(!freq[singleChar.toUpperCase()]||freq[singleChar.toUpperCase()] < 0 ){
+  for (const letter of input.toUpperCase()){
+    if(!freq[letter]){
       return false;
     }
-    freq[singleChar.toUpperCase()] -=1;
+    freq[letter] -=1;
   }
 return true;
 
@@ -76,16 +82,9 @@ export const scoreWord = (word) => {
   if (word.length === 0) {
     return 0;
   }
-  const letterScore = {};
-  for (const score in SCORE_CHART) {
-    for (const letter of SCORE_CHART[score]) {
-      letterScore[letter] = Number(score);
-    }
-  }
-
   let total = 0;
   for (const char of word) {
-    total += letterScore[char.toUpperCase()] || 0;
+    total += LETTER_SCORE[char.toUpperCase()] || 0;
   }
 
   if (word.length > 6 && word.length < 11) {
@@ -99,23 +98,20 @@ export const scoreWord = (word) => {
 
 export const highestScoreFrom = (words) => {
   let tempScore = -1;
-  let best = words[0];
+  let best_word = words[0];
     for (const word of words){
         const total_score = scoreWord(word);
         
         if (total_score > tempScore){
           tempScore = total_score;
-          best = word;
-        } else if (total_score === tempScore){      //:  # tie situation
-              
-            if (best.length === 10){
-              continue;
-            } else if(word.length === 10){
-              best = word;
-            } else if (word.length < best.length){ 
-              best =word;
-            }
+          best_word = word;
+        } else if (
+          total_score === tempScore &&                    // tie on score
+          best_word.length !== 10 &&                         
+          (word.length === 10 || word.length < best_word.length) 
+        ){      
+          best_word = word;
         }         
       }
-    return { word: best, score: tempScore };
+    return { word: best_word, score: tempScore };
 }
