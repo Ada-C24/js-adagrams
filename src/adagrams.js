@@ -18,10 +18,9 @@ export const usesAvailableLetters = (input, lettersInHand) => {
   const wordFreqMap = createFreqMap(input);
   const handFreqMap = createFreqMap(lettersInHand);
 
-  for (const letter of Object.keys(wordFreqMap)) {
-    if (isNaN(handFreqMap[letter]) || wordFreqMap[letter] > handFreqMap[letter]) {
-      return false;
-    }
+  for (const [letter, freq] of Object.entries(wordFreqMap)) {
+    const freqInHand = (handFreqMap[letter] ?? 0);
+    if (freq > freqInHand) return false;
   } return true;
 };
 
