@@ -1,23 +1,4 @@
-import LETTER_FREQUENCIES from './data';
-import LETTER_SCORES from './data';
-
-const buildLetterPool = () => {
-  const letterPool = [];
-  for (const letter of Object.keys(LETTER_FREQUENCIES)) {
-    for (let i = 0; i < LETTER_FREQUENCIES[letter]; i ++) {
-      letterPool.push(letter);
-    }
-
-  } return letterPool;
-};
-
-const freqCheck = (tile, hand) => {
-  const tilesInHand = hand.filter((letter) => letter === tile);
-  if (tilesInHand.length < LETTER_FREQUENCIES[tile]) {
-    return true;
-
-  } return false;
-};
+import { buildLetterPool, freqCheck, createFreqMap, getTiedWords } from './helpers';
 
 export const drawLetters = () => {
   const letterPool = buildLetterPool();
@@ -33,19 +14,6 @@ export const drawLetters = () => {
     }
 
   } return hand;
-};
-
-const createFreqMap = (item) => {
-  const freqMap = {};
-
-  for (let i of item) {
-    if (i in freqMap) {
-      freqMap[i] += 1;
-    } else {
-      freqMap[i] = 1;
-    }
-
-  } return freqMap;
 };
 
 export const usesAvailableLetters = (input, lettersInHand) => {
@@ -80,32 +48,6 @@ export const scoreWord = (word) => {
     score += 8;
 
   } return score;
-};
-
-const createWordScoreObjects = (words) => {
-  let wordScoreObjects = [];
-
-  for (let word of words) {
-    wordScoreObjects.push({'score': scoreWord(word), 'word': word});
-
-  } return wordScoreObjects;
-};
-
-const getMaxScore = (wordScoreObjects) => {
-  let highScore = wordScoreObjects.reduce((bestScore, current) => {
-    if (current.score > bestScore.score) {
-      return current;
-    } else {
-      return bestScore;
-    }
-  }); return highScore.score;
-};
-
-const getTiedWords = (words) => {
-  let wordScoreObjects = createWordScoreObjects(words);
-  let highScore = getMaxScore(wordScoreObjects);
-  let tiedWords = wordScoreObjects.filter(wordScore => wordScore.score === highScore);
-  return tiedWords;
 };
 
 export const highestScoreFrom = (words) => {
