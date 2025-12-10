@@ -6,8 +6,8 @@ export const drawLetters = () => {
 
   const hand = [];
   while (hand.length < 10) {
-    let randomIndex = Math.floor(Math.random() * maxRandomIndex);
-    let tile = letterPool[randomIndex];
+    const randomIndex = Math.floor(Math.random() * maxRandomIndex);
+    const tile = letterPool[randomIndex];
 
     if (freqCheck(tile, hand)) {
       hand.push(tile);
@@ -40,7 +40,7 @@ export const scoreWord = (word) => {
   let score = 0;
   const wordUpper = word.toUpperCase();
 
-  for (let letter of wordUpper) {
+  for (const letter of wordUpper) {
     score += LETTER_SCORES[letter];
   }
 

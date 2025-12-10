@@ -30,23 +30,23 @@ export const createFreqMap = (item) => {
 };
 
 const createWordScoreObjects = (words) => {
-  let wordScoreObjects = [];
+  const wordScoreObjects = [];
 
-  for (let word of words) {
+  for (const word of words) {
     wordScoreObjects.push({'score': scoreWord(word), 'word': word});
 
   } return wordScoreObjects;
 };
 
 const getMaxScore = (wordScoreObjects) => {
-  let highScore = wordScoreObjects.reduce((bestScore, current) => {
+  const highScore = wordScoreObjects.reduce((bestScore, current) => {
     return current.score > bestScore.score ? current : bestScore;
   }); return highScore.score;
 };
 
 export const getTiedWords = (words) => {
-  let wordScoreObjects = createWordScoreObjects(words);
-  let highScore = getMaxScore(wordScoreObjects);
-  let tiedWords = wordScoreObjects.filter(wordScore => wordScore.score === highScore);
+  const wordScoreObjects = createWordScoreObjects(words);
+  const highScore = getMaxScore(wordScoreObjects);
+  const tiedWords = wordScoreObjects.filter(wordScore => wordScore.score === highScore);
   return tiedWords;
 };
