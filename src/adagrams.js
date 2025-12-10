@@ -1,40 +1,4 @@
-const buildLetterPool = () => {
-  const LETTER_FREQUENCIES = {
-    A: 9, B: 2, C: 2, D: 4,
-    E: 12, F: 2, G: 3, H: 2,
-    I: 9, J: 1, K: 1, L: 4,
-    M: 2, N: 6, O: 8, P: 2,
-    Q: 1, R: 6, S: 4, T: 6,
-    U: 4, V: 2, W: 2, X: 1,
-    Y: 2, Z: 1
-  };
-
-  const letterPool = [];
-  for (const letter of Object.keys(LETTER_FREQUENCIES)) {
-    for (let i = 0; i < LETTER_FREQUENCIES[letter]; i ++) {
-      letterPool.push(letter);
-    }
-
-  } return letterPool;
-};
-
-const freqCheck = (tile, hand) => {
-  const LETTER_FREQUENCIES = {
-    A: 9, B: 2, C: 2, D: 4,
-    E: 12, F: 2, G: 3, H: 2,
-    I: 9, J: 1, K: 1, L: 4,
-    M: 2, N: 6, O: 8, P: 2,
-    Q: 1, R: 6, S: 4, T: 6,
-    U: 4, V: 2, W: 2, X: 1,
-    Y: 2, Z: 1
-  };
-
-  const tilesInHand = hand.filter((letter) => letter === tile);
-  if (tilesInHand.length < LETTER_FREQUENCIES[tile]) {
-    return true;
-
-  } return false;
-};
+import { buildLetterPool, freqCheck, createFreqMap, getTiedWords } from './helpers';
 
 export const drawLetters = () => {
   const letterPool = buildLetterPool();
@@ -42,37 +6,21 @@ export const drawLetters = () => {
 
   const hand = [];
   while (hand.length < 10) {
-    let randomIndex = Math.floor(Math.random() * maxRandomIndex);
-    let tile = letterPool[randomIndex];
+    const randomIndex = Math.floor(Math.random() * maxRandomIndex);
+    const tile = letterPool[randomIndex];
 
-    if (freqCheck(tile, hand)) {
-      hand.push(tile);
-    }
+    if (freqCheck(tile, hand)) hand.push(tile);
 
   } return hand;
-};
-
-const createFreqMap = (item) => {
-  const freqMap = {};
-
-  for (let i of item) {
-    if (i in freqMap) {
-      freqMap[i] += 1;
-    } else {
-      freqMap[i] = 1;
-    }
-
-  } return freqMap;
 };
 
 export const usesAvailableLetters = (input, lettersInHand) => {
   const wordFreqMap = createFreqMap(input);
   const handFreqMap = createFreqMap(lettersInHand);
 
-  for (const letter of Object.keys(wordFreqMap)) {
-    if (isNaN(handFreqMap[letter]) || wordFreqMap[letter] > handFreqMap[letter]) {
-      return false;
-    }
+  for (const [letter, freq] of Object.entries(wordFreqMap)) {
+    const freqInHand = (handFreqMap[letter] ?? 0);
+    if (freq > freqInHand) return false;
   } return true;
 };
 
@@ -89,48 +37,19 @@ export const scoreWord = (word) => {
   let score = 0;
   const wordUpper = word.toUpperCase();
 
-  for (let letter of wordUpper) {
+  for (const letter of wordUpper) {
     score += LETTER_SCORES[letter];
   }
 
-  if (word.length >= 7) {
-    score += 8;
+  if (word.length >= 7) score += 8;
 
-  } return score;
-};
-
-const createWordScoreObjects = (words) => {
-  let wordScoreObjects = [];
-
-  for (let word of words) {
-    wordScoreObjects.push({'score': scoreWord(word), 'word': word});
-
-  } return wordScoreObjects;
-};
-
-const getMaxScore = (wordScoreObjects) => {
-  let highScore = wordScoreObjects.reduce((bestScore, current) => {
-    if (current.score > bestScore.score) {
-      return current;
-    } else {
-      return bestScore;
-    }
-  }); return highScore.score;
-};
-
-const getTiedWords = (words) => {
-  let wordScoreObjects = createWordScoreObjects(words);
-  let highScore = getMaxScore(wordScoreObjects);
-  let tiedWords = wordScoreObjects.filter(wordScore => wordScore.score === highScore);
-  return tiedWords;
+  return score;
 };
 
 export const highestScoreFrom = (words) => {
   const tiedWords = getTiedWords(words);
 
-  if (tiedWords.length === 1) {
-    return tiedWords[0];
-  }
+  if (tiedWords.length === 1) return tiedWords[0];
 
   let shortestWord = tiedWords[0];
   for (let i = 0; i < tiedWords.length; i ++) {
