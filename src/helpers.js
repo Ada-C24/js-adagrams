@@ -26,12 +26,7 @@ export const createFreqMap = (item) => {
 };
 
 const createWordScoreObjects = (words) => {
-  const wordScoreObjects = [];
-
-  for (const word of words) {
-    wordScoreObjects.push({'score': scoreWord(word), 'word': word});
-
-  } return wordScoreObjects;
+  return words.map(word => ({score: scoreWord(word), word}))
 };
 
 const getMaxScore = (wordScoreObjects) => {
