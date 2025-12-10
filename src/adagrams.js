@@ -9,9 +9,7 @@ export const drawLetters = () => {
     const randomIndex = Math.floor(Math.random() * maxRandomIndex);
     const tile = letterPool[randomIndex];
 
-    if (freqCheck(tile, hand)) {
-      hand.push(tile);
-    }
+    if (freqCheck(tile, hand)) hand.push(tile);
 
   } return hand;
 };
@@ -44,18 +42,15 @@ export const scoreWord = (word) => {
     score += LETTER_SCORES[letter];
   }
 
-  if (word.length >= 7) {
-    score += 8;
+  if (word.length >= 7) score += 8;
 
-  } return score;
+  return score;
 };
 
 export const highestScoreFrom = (words) => {
   const tiedWords = getTiedWords(words);
 
-  if (tiedWords.length === 1) {
-    return tiedWords[0];
-  }
+  if (tiedWords.length === 1) return tiedWords[0];
 
   let shortestWord = tiedWords[0];
   for (let i = 0; i < tiedWords.length; i ++) {

@@ -20,11 +20,8 @@ export const createFreqMap = (item) => {
   const freqMap = {};
 
   for (let i of item) {
-    if (i in freqMap) {
-      freqMap[i] += 1;
-    } else {
-      freqMap[i] = 1;
-    }
+    if (i in freqMap) freqMap[i] += 1;
+    else freqMap[i] = 1;
 
   } return freqMap;
 };
