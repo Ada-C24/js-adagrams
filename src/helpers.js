@@ -3,8 +3,8 @@ import { scoreWord } from './adagrams.js';
 
 export const buildLetterPool = () => {
   const letterPool = [];
-  for (const letter of Object.keys(LETTER_FREQUENCIES)) {
-    for (let i = 0; i < LETTER_FREQUENCIES[letter]; i ++) {
+  for (const [letter, freq] of Object.entries(LETTER_FREQUENCIES)) {
+    for (let i = 0; i < freq; i ++) {
       letterPool.push(letter);
     }
 
