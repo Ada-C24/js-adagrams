@@ -13,10 +13,7 @@ export const buildLetterPool = () => {
 
 export const freqCheck = (tile, hand) => {
   const tilesInHand = hand.filter((letter) => letter === tile);
-  if (tilesInHand.length < LETTER_FREQUENCIES[tile]) {
-    return true;
-
-  } return false;
+  return tilesInHand.length < LETTER_FREQUENCIES[tile] ? true : false;
 };
 
 export const createFreqMap = (item) => {
@@ -43,11 +40,7 @@ const createWordScoreObjects = (words) => {
 
 const getMaxScore = (wordScoreObjects) => {
   let highScore = wordScoreObjects.reduce((bestScore, current) => {
-    if (current.score > bestScore.score) {
-      return current;
-    } else {
-      return bestScore;
-    }
+    return current.score > bestScore.score ? current : bestScore;
   }); return highScore.score;
 };
 
