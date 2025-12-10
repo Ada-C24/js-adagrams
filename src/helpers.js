@@ -19,9 +19,8 @@ export const freqCheck = (tile, hand) => {
 export const createFreqMap = (item) => {
   const freqMap = {};
 
-  for (let i of item) {
-    if (i in freqMap) freqMap[i] += 1;
-    else freqMap[i] = 1;
+  for (const i of item) {
+    freqMap[i] = (freqMap[i] ?? 0) + 1;
 
   } return freqMap;
 };
