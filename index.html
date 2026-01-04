@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Priscilla Andrensen">
+  <link href="styles/style.css" rel="stylesheet">
+  <script type="module" src="src/onePlayer.js"></script>
+  
+  <title>ADAGRAMS</title>
+</head>
+<body class="content">
+  <header class="header">
+    <div class="header-container">
+      <div class="titles">
+        <h1 id="main-title">ADAGRAMS</h1>
+        <h2 id="sub-title">Welcome to ADAGRAMS</h2>
+        </div>
+    </div>
+  </header>
+  <div class="content">
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">1 PLAYER</a></li>
+        <li><a href="pages/two-player.html">2 PLAYERS</a></li>
+        <li><a href="pages/instructions.html">Instructions</a></li>
+
+      </ul>
+    </nav>
+    <main>
+        <div  id="game-container">
+          <div id="game">
+            <h2>Let's Play!</h2>
+            <button id="draw-button">Draw Letters</button>
+            <ul id="tile-container">
+                <li id="tile1"></li>
+                <li id="tile2"></li>
+                <li id="tile3"></li>
+                <li id="tile4"></li>
+                <li id="tile5"></li>
+                <li id="tile6"></li>
+                <li id="tile7"></li>
+                <li id="tile8"></li>
+                <li id="tile9"></li>
+                <li id="tile10"></li>
+            </ul>
+            <div id="word-entry-container">
+                <input type="text" id="word-input" placeholder="Enter your word here"/>
+                <button id="submit-word-button">Submit Word</button>
+            </div>
+            <div id="result-container">Total Score: 0</div>
+            <section id="best-word">
+                <h3>Best Word:</h3>
+                <div id="best-word-result"></div>
+            </section>
+        </div>
+    </main>
+  </div>
+  <footer>
+    &copy;2025 ada Developers Academy Cohort 24
+  </footer>
+</body>
+</html>
