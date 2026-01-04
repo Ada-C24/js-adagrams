@@ -1,6 +1,4 @@
-import { LETTER_POOL, SCORE_CHART } from './constants.js';
-
-const HAND_SIZE = 10;
+import { LETTER_POOL, SCORE_CHART, HAND_SIZE} from './constants.js';
 
 export const drawLetters = () => {
   let trackingPool = [];
@@ -45,8 +43,6 @@ export const scoreWord = (word) => {
   word = word.toUpperCase();
   let score = 0;
 
-  if (!word) return 0;
-
   for (const char of word) {
     score += SCORE_CHART[char];
   }
@@ -64,36 +60,32 @@ export const highestScoreFrom = (words) => {
   const scores = words.map((word) => scoreWord(word));
   const maxScore = Math.max(...scores);
 
-  const highestWords = words.filter((word, index) => scores[index] === maxScore
-  );
+  const highestWords = words.filter((word, index) => scores[index] === maxScore);
+
+  //added this helper to return the result
+  const makeResult = (resultWord, resultScore) => {
+    return {
+      word: resultWord,
+      score: resultScore
+    };
+  };
 
   //if only one word
   if (highestWords.length === 1) {
-    return {
-      word: highestWords[0],
-      score: maxScore
-    };
+    return makeResult(highestWords[0],maxScore);
   };
   //if there are more, 10 letters wins
   const wordLengthIs10 = highestWords.filter(word => word.length === 10);
 
   if (wordLengthIs10.length > 0) {
-    return {
-      word: wordLengthIs10[0],
-      score: maxScore
-    };
+    return makeResult(wordLengthIs10[0], maxScore);
   };
   //otherwise shorter word wins
-  const shortestWord = highestWords.reduce((shortest, current) => { if (current.length < shortest.length) {
-    return current;
-  };
-  return shortest;
-  });
+  //updated using ternary
+  const shortestWord = highestWords.reduce((shortest, current) => current.length < shortest.length ? current : shortest
+  );
 
-  return {
-    word: shortestWord,
-    score: maxScore
-  };
+  return makeResult(shortestWord, maxScore);
 };
 
 
