@@ -1,4 +1,4 @@
-//moved from adgrams.js
+//moved from adagrams.js
 export const HAND_SIZE = 10;
 
 export const LETTER_POOL = {
